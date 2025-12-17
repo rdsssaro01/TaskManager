@@ -10,12 +10,12 @@ import { CommonModule } from '@angular/common';
       <div class="fixed inset-0 z-50 overflow-hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
         <div class="absolute inset-0 overflow-hidden">
           <!-- Backdrop -->
-          <div class="absolute inset-0 bg-gray-500 bg-opacity-75 transition-opacity opacity-0 animate-fade-in" 
+          <div class="absolute inset-0 bg-black/10 transition-opacity opacity-0 animate-fade-in" 
                (click)="close()"></div>
 
           <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-0 md:pl-10">
             <!-- Slide-over panel -->
-            <div class="pointer-events-auto w-screen md:max-w-md transform transition ease-in-out duration-500 sm:duration-700 translate-x-full animate-slide-in-right bg-white shadow-xl flex flex-col h-full">
+            <div class="pointer-events-auto w-screen md:max-w-md transform transition ease-in-out duration-500 sm:duration-700 animate-slide-in-right bg-white shadow-xl flex flex-col h-full">
               
               <!-- Header -->
               <div class="px-4 md:px-6 py-4 md:py-6 bg-gray-50 border-b border-gray-200 flex items-start justify-between">

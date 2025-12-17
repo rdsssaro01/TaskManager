@@ -420,12 +420,20 @@ export class EmployeeComponent implements OnInit {
   async openCreateForm(): Promise<void> {
     this.isEditing.set(false);
     this.editingId.set(null);
-    const code = await this.employeeService.generateEmployeeCode();
-    this.formData = {
-      ...this.getEmptyForm(),
-      employeeCode: code
-    };
-    this.employeeModal.open();
+    this.isLoading.set(true);
+    try {
+      const code = await this.employeeService.generateEmployeeCode();
+      this.formData = {
+        ...this.getEmptyForm(),
+        employeeCode: code
+      };
+      this.employeeModal.open();
+    } catch (err) {
+      console.error('Failed to generate employee code:', err);
+      alert('Failed to initialize create form. Please try again.');
+    } finally {
+      this.isLoading.set(false);
+    }
   }
 
   openEditForm(employee: Employee): void {
@@ -436,13 +444,22 @@ export class EmployeeComponent implements OnInit {
   }
 
   async saveEmployee(): Promise<void> {
-    if (!this.formData.employeeName || !this.formData.department || !this.formData.branch) {
-      return; // Basic validation
+    // Validation
+    const missingFields = [];
+    if (!this.formData.employeeName) missingFields.push('Employee Name');
+    if (!this.formData.department) missingFields.push('Department');
+    if (!this.formData.branch) missingFields.push('Branch');
+
+    if (missingFields.length > 0) {
+      alert(`Please fill in all required fields: ${missingFields.join(', ')}`);
+      return;
     }
 
+    this.isLoading.set(true);
     try {
       if (this.isEditing() && this.editingId()) {
         await this.employeeService.updateEmployee(this.editingId()!, this.formData);
+        alert(`Employee "${this.formData.employeeName}" updated successfully`);
       } else {
         await this.employeeService.addEmployee({
           employeeCode: this.formData.employeeCode!,
@@ -458,6 +475,7 @@ export class EmployeeComponent implements OnInit {
           reportManager: this.formData.reportManager,
           isHeadOfDepartment: this.formData.isHeadOfDepartment
         });
+        alert(`Employee "${this.formData.employeeName}" created successfully`);
       }
 
       await this.loadEmployees();
@@ -465,6 +483,9 @@ export class EmployeeComponent implements OnInit {
       this.resetForm();
     } catch (err) {
       console.error('Failed to save employee:', err);
+      alert('Failed to save employee. Please try again.');
+    } finally {
+      this.isLoading.set(false);
     }
   }
 
