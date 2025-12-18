@@ -28,7 +28,7 @@ interface PaginatedResponse<T> {
 })
 export class ApiService {
     private http = inject(HttpClient);
-    private baseUrl = 'http://localhost:3000/api';
+    private baseUrl = '/api';
 
     // Employee endpoints
     getEmployees(options?: { search?: string; page?: number; limit?: number }): Observable<PaginatedResponse<Employee>> {
